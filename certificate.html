@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Certificate - EduPilot{% endblock %}
+
+{% block content %}
+<div class="certificate-container">
+    <div class="container">
+        <div class="certificate-display">
+            <div class="certificate-content">
+                <h1 class="certificate-title">Certificate of Completion</h1>
+                <p class="certificate-subtitle">This certifies that</p>
+                <h2 class="certificate-name">{{ user_email }}</h2>
+                <p class="certificate-description">
+                    has successfully completed the 30-Day Learning Track
+                </p>
+                {% if onboarding_data %}
+                <div class="certificate-details">
+                    <p><strong>Subject:</strong> {{ onboarding_data.subject }}</p>
+                    <p><strong>Topic:</strong> {{ onboarding_data.topic }}</p>
+                    <p><strong>Difficulty Level:</strong> {{ onboarding_data.difficulty_level }}</p>
+                </div>
+                {% endif %}
+                <div class="certificate-code">
+                    Certificate Code: <strong>{{ certificate_code }}</strong>
+                </div>
+                <p class="certificate-date">Issued: {{ certificate.issued_at[:10] if certificate and certificate.issued_at else 'Today' }}</p>
+            </div>
+        </div>
+        
+        <div class="certificate-actions">
+            <button onclick="window.print()" class="btn btn-primary">Print Certificate</button>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+        </div>
+    </div>
+</div>
+
+<style>
+@media print {
+    .header, .footer, .certificate-actions {
+        display: none;
+    }
+    .certificate-display {
+        page-break-inside: avoid;
+    }
+}
+</style>
+{% endblock %}
+

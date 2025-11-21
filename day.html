@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Day {{ day }} - EduPilot{% endblock %}
+
+{% block content %}
+<div class="day-container">
+    <div class="container">
+        <div class="day-header">
+            <a href="{{ url_for('dashboard') }}" class="back-link">← Back to Dashboard</a>
+            <h1 class="day-title">Day {{ day }}: {{ day_data.topic }}</h1>
+            <p class="day-summary">{{ day_data.summary }}</p>
+            
+            {% if personalized_content and gemini_available %}
+            <div class="personalized-content">
+                <h3>✨ Personalized for You</h3>
+                <p>{{ personalized_content }}</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Mode Selection -->
+        <div class="mode-selection-card">
+            <h2>Choose Your Learning Mode</h2>
+            <form method="GET" action="{{ url_for('day_detail', day=day) }}" class="mode-form">
+                <div class="form-group">
+                    <label for="mode">Select Mode:</label>
+                    <select id="mode" name="mode" class="mode-select">
+                        <option value="">-- Select a mode --</option>
+                        {% for mode in day_data.modes %}
+                            <option value="{{ mode }}" {% if selected_mode == mode %}selected{% endif %}>{{ mode }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Load Mode</button>
+            </form>
+        </div>
+
+        <!-- Mode Content Display -->
+        {% if mode_content %}
+            <div class="mode-content-card">
+                <h2>{{ selected_mode }} Content</h2>
+                
+                {% if mode_content.type == 'video' %}
+                    <div class="video-container">
+                        <iframe 
+                            src="{{ mode_content.url }}" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                {% elif mode_content.type == 'recorded' %}
+                    <div class="recorded-content">
+                        <p>Download the recorded session:</p>
+                        <a href="{{ mode_content.url }}" class="btn btn-secondary" download>Download Recorded Session</a>
+                    </div>
+                {% elif mode_content.type == 'live' %}
+                    <div class="live-content">
+                        <p>{{ mode_content.info }}</p>
+                    </div>
+                {% endif %}
+            </div>
+        {% endif %}
+
+        <!-- Quiz Section -->
+        <div class="quiz-section">
+            <h2>Quiz Questions</h2>
+            <div class="quiz-items">
+                {% for quiz_item in day_data.quiz %}
+                    <div class="quiz-item">
+                        <h3 class="quiz-question">Q: {{ quiz_item.question }}</h3>
+                        <p class="quiz-answer">A: {{ quiz_item.answer }}</p>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Mark as Complete -->
+        <div class="complete-section">
+            <form method="POST" action="{{ url_for('day_detail', day=day) }}">
+                <button type="submit" class="btn btn-success btn-large">
+                    {% if day_data.completed %}
+                        ✓ Already Completed
+                    {% else %}
+                        Mark as Complete
+                    {% endif %}
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

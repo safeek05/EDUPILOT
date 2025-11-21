@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Quiz Overview - EduPilot{% endblock %}
+
+{% block content %}
+<div class="quiz-overview-container">
+    <div class="container">
+        <div class="quiz-header">
+            <h1>Quiz Overview</h1>
+            <p>Review your quiz performance and statistics</p>
+        </div>
+
+        <div class="quiz-stats-card">
+            <h2>Your Quiz Statistics</h2>
+            <div class="quiz-stats-grid">
+                <div class="quiz-stat-item">
+                    <div class="quiz-stat-value">{{ total_answered }}</div>
+                    <div class="quiz-stat-label">Questions Answered</div>
+                </div>
+                <div class="quiz-stat-item">
+                    <div class="quiz-stat-value">{{ correct_answers }}</div>
+                    <div class="quiz-stat-label">Correct Answers</div>
+                </div>
+                <div class="quiz-stat-item">
+                    <div class="quiz-stat-value">{{ accuracy }}%</div>
+                    <div class="quiz-stat-label">Accuracy Rate</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="quiz-info-card">
+            <h2>About Quizzes</h2>
+            <p>
+                Each day in your curriculum includes quiz questions to help reinforce your learning. 
+                These questions are designed to test your understanding of the day's topic and ensure 
+                you're ready to move forward.
+            </p>
+            <p>
+                To access quiz questions for a specific day, navigate to that day's detail page from 
+                your dashboard. Answer questions to track your progress and improve your understanding.
+            </p>
+        </div>
+
+        <div class="quiz-actions">
+            <a href="{{ url_for('dashboard') }}" class="btn btn-primary">Go to Dashboard</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

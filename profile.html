@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - EduPilot{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+    <div class="container">
+        <h1 class="page-title">Your Profile</h1>
+        
+        <div class="profile-grid">
+            <!-- Profile Form -->
+            <div class="profile-card">
+                <h2>Edit Profile</h2>
+                <form method="POST" class="profile-form">
+                    <div class="form-group">
+                        <label for="full_name">Full Name</label>
+                        <input type="text" id="full_name" name="full_name" 
+                               value="{{ profile.full_name if profile else '' }}" 
+                               placeholder="Enter your full name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="bio">Bio</label>
+                        <textarea id="bio" name="bio" rows="4" 
+                                  placeholder="Tell us about yourself...">{{ profile.bio if profile else '' }}</textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Save Profile</button>
+                </form>
+            </div>
+            
+            <!-- Stats Card -->
+            <div class="stats-card">
+                <h2>Your Statistics</h2>
+                <div class="stat-item">
+                    <span class="stat-label">Days Completed</span>
+                    <span class="stat-value">{{ completed_days }}/30</span>
+                </div>
+                {% if quiz_stats %}
+                <div class="stat-item">
+                    <span class="stat-label">Quiz Accuracy</span>
+                    <span class="stat-value">
+                        {% if quiz_stats.total_quizzes > 0 %}
+                            {{ ((quiz_stats.correct_quizzes / quiz_stats.total_quizzes) * 100)|int }}%
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Quizzes Taken</span>
+                    <span class="stat-value">{{ quiz_stats.total_quizzes }}</span>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- Learning Preferences -->
+        {% if onboarding_data %}
+        <div class="preferences-card">
+            <h2>Learning Preferences</h2>
+            <div class="preferences-grid">
+                <div class="preference-item">
+                    <span class="preference-label">Learning Style</span>
+                    <span class="preference-value">{{ onboarding_data.learning_style }}</span>
+                </div>
+                <div class="preference-item">
+                    <span class="preference-label">Subject</span>
+                    <span class="preference-value">{{ onboarding_data.subject }}</span>
+                </div>
+                <div class="preference-item">
+                    <span class="preference-label">Topic</span>
+                    <span class="preference-value">{{ onboarding_data.topic }}</span>
+                </div>
+                <div class="preference-item">
+                    <span class="preference-label">Difficulty Level</span>
+                    <span class="preference-value">{{ onboarding_data.difficulty_level }}</span>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        
+        <!-- Certificate -->
+        {% if certificate %}
+        <div class="certificate-card">
+            <h2>Your Certificate</h2>
+            <p>Congratulations! You've completed the 30-day course.</p>
+            <a href="{{ url_for('generate_certificate') }}" class="btn btn-success">View Certificate</a>
+        </div>
+        {% elif completed_days >= 30 %}
+        <div class="certificate-card">
+            <h2>Earn Your Certificate</h2>
+            <p>You've completed all 30 days! Generate your certificate now.</p>
+            <a href="{{ url_for('generate_certificate') }}" class="btn btn-success">Generate Certificate</a>
+        </div>
+        {% endif %}
+        
+        <div class="profile-actions">
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

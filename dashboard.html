@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - EduPilot{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="container">
+        <!-- Onboarding Info Section -->
+        {% if onboarding %}
+        <div class="onboarding-info-card">
+            <h2 class="section-subtitle">Your Learning Plan</h2>
+            <div class="onboarding-details">
+                <div class="onboarding-item">
+                    <span class="onboarding-label">Subject:</span>
+                    <span class="onboarding-value">{{ onboarding.subject }}</span>
+                </div>
+                <div class="onboarding-item">
+                    <span class="onboarding-label">Topic:</span>
+                    <span class="onboarding-value">{{ onboarding.topic }}</span>
+                </div>
+                <div class="onboarding-item">
+                    <span class="onboarding-label">Learning Style:</span>
+                    <span class="onboarding-value">{{ onboarding.learning_style }}</span>
+                </div>
+                <div class="onboarding-item">
+                    <span class="onboarding-label">Difficulty Level:</span>
+                    <span class="onboarding-value">{{ onboarding.difficulty_level }}</span>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- AI Study Plan -->
+        {% if study_plan and gemini_available %}
+        <div class="study-plan-card">
+            <h2>📚 Your Personalized Study Plan</h2>
+            <p>{{ study_plan }}</p>
+        </div>
+        {% endif %}
+
+        <!-- Progress Header -->
+        <div class="progress-header">
+            <h1 class="progress-title">You're {{ progress_percentage }}% through your 30-Day Track</h1>
+            <div class="progress-bar-container">
+                <div class="progress-bar" style="width: {{ progress_percentage }}%"></div>
+            </div>
+        </div>
+
+        <!-- 30-Day Grid -->
+        <div class="days-grid">
+            {% for day_num in range(1, 31) %}
+                {% set day_info = curriculum[day_num] %}
+                {% set is_completed = day_info['completed'] %}
+                {% set is_today = (day_num == today) %}
+                
+                <a href="{{ url_for('day_detail', day=day_num) }}" 
+                   class="day-box {% if is_completed %}completed{% elif is_today %}today{% else %}upcoming{% endif %}">
+                    <span class="day-number">Day {{ day_num }}</span>
+                    {% if is_completed %}
+                        <span class="day-status">✓</span>
+                    {% endif %}
+                </a>
+            {% endfor %}
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-section">
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-content">
+                    <h3 class="stat-value">{{ completed_days }}</h3>
+                    <p class="stat-label">Days Completed</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">📝</div>
+                <div class="stat-content">
+                    <h3 class="stat-value">{{ incomplete_days }}</h3>
+                    <p class="stat-label">Incomplete</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-content">
+                    <h3 class="stat-value">{{ days_remaining }}</h3>
+                    <p class="stat-label">Days Remaining</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

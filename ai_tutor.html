@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}AI Tutor - EduPilot{% endblock %}
+
+{% block content %}
+<div class="ai-tutor-container">
+    <div class="container">
+        <h1 class="page-title">AI Tutoring Assistant</h1>
+        
+        {% if error %}
+        <div class="error-message">{{ error }}</div>
+        {% endif %}
+        
+        {% if gemini_available %}
+        <div class="tutor-card">
+            <h2>Ask a Question</h2>
+            <p class="tutor-description">Get instant help with your learning. Ask anything about the course material!</p>
+            
+            <form method="POST" class="tutor-form">
+                <div class="form-group">
+                    <label for="context">Context (Optional)</label>
+                    <input type="text" id="context" name="context" 
+                           placeholder="e.g., Day 5: Functions and Parameters">
+                </div>
+                
+                <div class="form-group">
+                    <label for="question">Your Question</label>
+                    <textarea id="question" name="question" rows="4" 
+                              placeholder="Ask your question here..." required></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Ask AI Tutor</button>
+            </form>
+        </div>
+        
+        {% if question and response %}
+        <div class="response-card">
+            <h3>Your Question</h3>
+            <p class="question-text">{{ question }}</p>
+            <h3>AI Response</h3>
+            <div class="response-text">{{ response }}</div>
+        </div>
+        {% endif %}
+        
+        {% if recent_interactions %}
+        <div class="history-card">
+            <h2>Recent Questions</h2>
+            {% for interaction in recent_interactions %}
+            <div class="interaction-item">
+                <div class="interaction-question">
+                    <strong>Q:</strong> {{ interaction.prompt }}
+                </div>
+                <div class="interaction-response">
+                    <strong>A:</strong> {{ interaction.response }}
+                </div>
+                <div class="interaction-date">
+                    {{ interaction.created_at }}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        
+        {% else %}
+        <div class="info-card">
+            <h2>AI Tutoring Unavailable</h2>
+            <p>To enable AI tutoring, you need to:</p>
+            <ol>
+                <li>Install the Google Generative AI library: <code>pip install google-generativeai</code></li>
+                <li>Get a Gemini API key from <a href="https://makersuite.google.com/app/apikey" target="_blank">Google AI Studio</a></li>
+                <li>Set the environment variable: <code>export GEMINI_API_KEY=your_api_key</code></li>
+            </ol>
+        </div>
+        {% endif %}
+        
+        <div class="tutor-actions">
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

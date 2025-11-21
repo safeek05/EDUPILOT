@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}EduPilot - Home{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="container">
+        <div class="hero-content">
+            <h1 class="hero-title">Welcome to EduPilot</h1>
+            <p class="hero-subtitle">Your 30-Day Learning Journey Starts Here</p>
+            <p class="hero-description">
+                Master new skills with our structured curriculum. Track your progress, 
+                learn at your own pace, and achieve your goals.
+            </p>
+            <div class="hero-buttons">
+                <a href="{{ url_for('signup') }}" class="btn btn-primary">Get Started</a>
+                <a href="{{ url_for('login') }}" class="btn btn-secondary">Login</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="features-section">
+    <div class="container">
+        <h2 class="section-title">Why Choose EduPilot?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📚</div>
+                <h3>Structured Learning</h3>
+                <p>30-day curriculum designed to take you from beginner to advanced</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Track Progress</h3>
+                <p>Visual dashboard to monitor your learning journey</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Multiple Modes</h3>
+                <p>Learn through videos, recorded sessions, or live classes</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✅</div>
+                <h3>Interactive Quizzes</h3>
+                <p>Test your knowledge and reinforce learning</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
